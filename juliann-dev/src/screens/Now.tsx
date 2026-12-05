@@ -32,12 +32,6 @@ const NOW: { piece: Piece; label: string; text: string }[] = [
 // `id` lets other sections link straight to a card (the TEDx section's video button does).
 const UPCOMING: { id?: string; piece: Piece; title: string; text: string; when?: string }[] = [
   {
-    piece: 'j',
-    title: 'UR2PhD @ Waterloo',
-    when: 'Dec 2026',
-    text: 'Building a game out of brain-activity research for CS 399, working alongside a graduate student whose headbands measure how well children hold their focus and turning those readings into something playable.',
-  },
-  {
     piece: 's',
     title: 'Winter 2027 Co-op',
     when: 'Jan 2027',
@@ -55,7 +49,7 @@ const UPCOMING: { id?: string; piece: Piece; title: string; text: string; when?:
 // Bump this whenever the copy above actually changes. Deliberately hand-written rather than
 // derived from the build date — this should say when the Now section was last true, not when
 // the site last happened to deploy.
-const LAST_UPDATED = 'November 2026'
+const LAST_UPDATED = 'December 2026'
 
 // One cell, then the date: the smallest thing that still reads as a Tetris stamp.
 function LastUpdated() {
