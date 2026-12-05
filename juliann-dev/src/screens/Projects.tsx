@@ -13,7 +13,9 @@ type Cat = 'all' | 'web' | 'ai' | 'research'
 
 // images live in /public/assets/project-portfolio/<ProjectName>/ — add screenshots and list them in each
 // project's `images` array. An entry may be a plain URL or `{ src, caption }` to caption that slide.
-type ProjectImage = string | { src: string; caption?: string }
+// A slide with `poster` is a video: `src` is the .mp4 and `poster` the still shown before it plays.
+type Slide = { src: string; caption?: string; poster?: string }
+type ProjectImage = string | Slide
 // `wip` marks a project that's still being built: the detail page shows a coming-soon panel
 // where the screenshots would go. The card in the grid is left alone deliberately.
 // `writeup` is one entry per paragraph, shown under the carousel — the longer version of the
@@ -24,6 +26,29 @@ type Project = { id: string; title: string; piece: Piece; tagline: string; tags:
 const P = (folder: string, file: string) => `/assets/project-portfolio/${folder}/${file}`
 
 const PROJECTS: Project[] = [
+  {
+    id: 'lighthouse-keepers',
+    title: 'LIGHTHOUSE KEEPERS',
+    piece: 'z',
+    tagline: 'Co-operative EEG neurofeedback game for a child with ADHD and a parent. The child\'s attention, read from an EEG headset, powers a lighthouse beam that the parent uses to guide boats home through the fog.',
+    tags: ['Python', 'Swift', 'JavaScript', 'EEG', 'Bluetooth RFCOMM', 'Research'],
+    cat: 'research',
+    year: 'Sep 2026 - Dec 2026',
+    writeup: [
+      'Our research explores how interactive technology can support attention training for children with ADHD. Lighthouse Keepers is a two-player co-operative neurofeedback training (NFT) game for a child with ADHD and a parent. The child wears an electroencephalography (EEG) headset and acts as the Keeper, whose sustained attention powers a lighthouse beam that shines through fog. The parent acts as the Pilot and guides boats home through the water that the beam lights up. Neither player can succeed alone since the Pilot cannot see hidden rocks without the Keeper\'s light, and the Keeper cannot drive the boats. Our game has no losing state and keeps the numeric attention score off the main screen so that the parent does not become a source of pressure.',
+      'I built the hardware side, including a Python bridge that decodes raw EEG and band-power packets from the ThinkGear protocol, serial, Bluetooth RFCOMM, and TCP data paths through a Swift/IOBluetooth helper, and a Server-Sent Events stream that carries the readings into the browser. Each session runs from Lamp Lighting through three tides and a Storm Ship to Dawn, and kids earn sea stars along the way to decorate their own lighthouse.',
+      'We presented Lighthouse Keepers as our CS 399 project through Waterloo\'s UR2PhD program, pairing our research poster with a live demo where visitors could put on the headset and light the beam themselves. I built it with Mane Muradyan and Tarunvir Randhawa, mentored by Bella Chen.',
+    ],
+    images: [
+      { src: P('Lighthouse-Keepers', 'gameplay-tide.mp4'), poster: P('Lighthouse-Keepers', 'gameplay-tide-poster.webp'), caption: 'the beam widening as the Keeper\'s focus holds' },
+      { src: P('Lighthouse-Keepers', 'gameplay-storm-to-dawn.mp4'), poster: P('Lighthouse-Keepers', 'gameplay-storm-to-dawn-poster.webp'), caption: 'from the Storm Ship to Dawn' },
+      { src: P('Lighthouse-Keepers', 'dawn-summary.webp'), caption: 'the Dawn summary: team results, never individual scores' },
+      { src: P('Lighthouse-Keepers', 'decorate.webp'), caption: 'decorating the lighthouse with sea stars' },
+      { src: P('Lighthouse-Keepers', 'sea-star-shop.webp'), caption: 'the Sea Star Shop' },
+      { src: P('Lighthouse-Keepers', 'cs399-poster.webp'), caption: 'our CS 399 research poster' },
+      { src: P('Lighthouse-Keepers', 'expo-demo.webp'), caption: 'live demo with the EEG headset at the UR2PhD poster session' },
+    ],
+  },
   {
     id: 'caneos',
     title: 'CANEOS',
@@ -364,8 +389,18 @@ function ComingSoon({ piece }: { piece: Piece }) {
 const CAROUSEL_TRANSITION_MS = 600
 const CAROUSEL_EASING = 'cubic-bezier(0.65, 0, 0.35, 1)'
 
-function ProjectCarousel({ images, c }: { images: { src: string; caption?: string }[]; c: string }) {
+function ProjectCarousel({ images, c }: { images: Slide[]; c: string }) {
   const [index, setIndex] = useState(0)
+  // Videos play only while their slide is showing, so clips off to the side of the track
+  // don't keep decoding (or fetching) in the background.
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
+  useEffect(() => {
+    videoRefs.current.forEach((v, i) => {
+      if (!v) return
+      if (i === index) v.play().catch(() => {})
+      else v.pause()
+    })
+  }, [index])
   const goPrev = () => setIndex((i) => Math.max(0, i - 1))
   const goNext = () => setIndex((i) => Math.min(images.length - 1, i + 1))
 
@@ -380,7 +415,13 @@ function ProjectCarousel({ images, c }: { images: { src: string; caption?: strin
           {images.map((im, i) => (
             // Only the first slide is worth blocking on; the rest sit off-screen in the
             // translated track and fetch as the visitor pages through.
-            <img key={i} src={im.src} alt={im.caption ?? ''} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={{ width: '100%', height: '100%', flexShrink: 0, objectFit: 'contain' }} />
+            im.poster ? (
+              <video key={i} ref={(el) => { videoRefs.current[i] = el }} src={im.src} poster={im.poster} aria-label={im.caption}
+                muted loop playsInline controls preload={i === 0 ? 'auto' : 'none'}
+                style={{ width: '100%', height: '100%', flexShrink: 0, objectFit: 'contain' }} />
+            ) : (
+              <img key={i} src={im.src} alt={im.caption ?? ''} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={{ width: '100%', height: '100%', flexShrink: 0, objectFit: 'contain' }} />
+            )
           ))}
         </div>
 
