@@ -44,6 +44,12 @@ const UPCOMING: { id?: string; piece: Piece; title: string; text: string; when?:
     when: 'Feb 2027',
     text: 'Waiting on the recording of my TEDxOttawa talk, The Paradox of Digital Permanence, which explores what happens to our memories when they all live behind our screens and what we choose to leave behind.',
   },
+  {
+    piece: 't',
+    title: 'Exchange in Tokyo',
+    when: 'Mar 2028',
+    text: 'Heading to Japan for an exchange term at the Institute of Science Tokyo, formerly known as Tokyo Tech, and planning to fill my weekends with as many side quests around the city as I can.',
+  },
 ]
 
 // Bump this whenever the copy above actually changes. Deliberately hand-written rather than
