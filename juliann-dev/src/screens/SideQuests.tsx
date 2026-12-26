@@ -60,6 +60,9 @@ const videosFor = (prefix: string, nums: number | number[], captions: Record<num
 // volleyball-1 is the cover photo (volleyballcoverphoto), also used as the tile thumbnail
 const VOLLEYBALL_GALLERY: BentoPhoto[] = [
   { src: Q('volleyball/volleyball-1.webp'), caption: 'Merivale High School Senior Girls Volleyball Team 2025' },
+  { src: Q('volleyball/volleyball-46.webp'), caption: 'SHANK F26' },
+  { src: Q('volleyball/volleyball-47.webp') },
+  { src: Q('volleyball/volleyball-48.webp') },
   { src: Q('volleyball/volleyball-2.webp') },
   { src: Q('volleyball/volleyball-3.webp') },
   { src: Q('volleyball/volleyball-4.webp') },
@@ -108,6 +111,7 @@ const VOLLEYBALL_GALLERY: BentoPhoto[] = [
 
 const ART_GALLERY: BentoPhoto[] = [
   { src: Q('art/art-41.webp'), caption: 'Apple of my eye' },
+  { src: Q('art/art-42.webp') },
   { src: Q('art/art-1.webp'), caption: 'IB English Poster' },
   { src: Q('art/art-2.webp') },
   { src: Q('art/art-3.webp'), caption: 'Clay crafts' },
@@ -148,6 +152,8 @@ const ART_GALLERY: BentoPhoto[] = [
 ]
 
 const HOSTING_GALLERY: BentoPhoto[] = [
+  { src: Q('hosting/hosting-21.webp'), caption: 'Christmas Brunch 2026' },
+  { src: Q('hosting/hosting-22.webp') },
   { src: Q('hosting/hosting-2.webp') },
   { src: Q('hosting/hosting-3.webp'), caption: 'Canada Day Brunch' },
   { src: Q('hosting/hosting-4.webp'), caption: 'Post strawberry picking meal' },
