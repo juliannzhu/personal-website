@@ -147,7 +147,7 @@ const ART_GALLERY: BentoPhoto[] = [
   { src: Q('art/art-40.webp') },
 ]
 
-const BAKING_GALLERY: BentoPhoto[] = [
+const HOSTING_GALLERY: BentoPhoto[] = [
   { src: Q('hosting/hosting-2.webp') },
   { src: Q('hosting/hosting-3.webp'), caption: 'Canada Day Brunch' },
   { src: Q('hosting/hosting-4.webp'), caption: 'Post strawberry picking meal' },
@@ -357,7 +357,7 @@ const QUESTS: QuestCard[] = [
     videos: videosFor('pool', 1, { 1: 'A trickshot' }),
   },
   {
-    id: 'baking',
+    id: 'hosting',
     piece: 's',
     title: 'HOSTING',
     sub: 'Cooking, hosting, and plating food to look as good as it tastes. I love the whole process and sharing it with the people around me.',
@@ -366,7 +366,7 @@ const QUESTS: QuestCard[] = [
     images: [Q('hosting/hosting-3.webp')],
     cover: Q('hosting/hosting-10.webp'),
     layout: 'bento',
-    gallery: BAKING_GALLERY,
+    gallery: HOSTING_GALLERY,
   },
   {
     id: 'art',

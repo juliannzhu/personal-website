@@ -47,6 +47,9 @@ export function routeToPath(r: Route): string {
   return SECTION_TO_PATH[r.section]
 }
 
+// Old quest ids that were renamed, so links shared before the rename still open the quest.
+const QUEST_ALIASES: Record<string, string> = { baking: 'hosting' }
+
 export function parsePath(pathname: string): Route {
   const [head = '', tail = ''] = pathname.replace(/^\/+|\/+$/g, '').split('/')
 
@@ -60,7 +63,7 @@ export function parsePath(pathname: string): Route {
 
   const id = tail ? decodeURIComponent(tail) : ''
   if (section === 'projects' && id) return { section, project: id }
-  if (section === 'sidequests' && id) return { section, quest: id }
+  if (section === 'sidequests' && id) return { section, quest: QUEST_ALIASES[id] ?? id }
   return { section }
 }
 
@@ -82,6 +85,11 @@ if (typeof window !== 'undefined') {
   depth = state?.tjDepth ?? 0
   if (state?.tjDepth == null) {
     history.replaceState({ tjDepth: depth }, '', window.location.pathname + window.location.search)
+  }
+  // A renamed quest's old link (see QUEST_ALIASES) swaps itself for the current one, so the
+  // address bar and anything copied from it show the new URL.
+  if (current.quest && routeToPath(current) !== window.location.pathname) {
+    history.replaceState({ tjDepth: depth }, '', routeToPath(current) + window.location.search)
   }
 
   window.addEventListener('popstate', () => {
